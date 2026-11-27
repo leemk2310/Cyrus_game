@@ -1,0 +1,161 @@
+wait 40000
+tap 0.5 0.825
+wait 8000
+tap 0.705 0.874
+wait 1200
+shot bet_plus_01
+tap 0.705 0.874
+wait 1200
+shot bet_plus_02
+tap 0.705 0.874
+wait 1200
+shot bet_plus_03
+tap 0.705 0.874
+wait 1200
+shot bet_plus_04
+tap 0.705 0.874
+wait 1200
+shot bet_plus_05
+tap 0.705 0.874
+wait 1200
+shot bet_plus_06
+tap 0.705 0.874
+wait 1200
+shot bet_plus_07
+tap 0.705 0.874
+wait 1200
+shot bet_plus_08
+tap 0.705 0.874
+wait 1200
+shot bet_plus_09
+tap 0.705 0.874
+wait 1200
+shot bet_plus_10
+tap 0.705 0.874
+wait 1200
+shot bet_plus_11
+tap 0.705 0.874
+wait 1200
+shot bet_plus_12
+tap 0.705 0.874
+wait 1200
+shot bet_plus_13
+tap 0.705 0.874
+wait 1200
+shot bet_plus_14
+tap 0.705 0.874
+wait 1200
+shot bet_plus_15
+tap 0.705 0.874
+wait 1200
+shot bet_plus_16
+tap 0.294 0.874
+wait 700
+tap 0.294 0.874
+wait 700
+tap 0.294 0.874
+wait 700
+tap 0.294 0.874
+wait 700
+tap 0.294 0.874
+wait 700
+tap 0.294 0.874
+wait 700
+tap 0.294 0.874
+wait 700
+tap 0.294 0.874
+wait 700
+tap 0.294 0.874
+wait 700
+tap 0.294 0.874
+wait 700
+tap 0.294 0.874
+wait 700
+tap 0.294 0.874
+wait 700
+tap 0.294 0.874
+wait 700
+tap 0.294 0.874
+wait 700
+tap 0.294 0.874
+wait 700
+wait 1000
+shot 06_min_bet
+tap 0.866 0.871
+wait 2500
+shot 07_auto_panel
+tap 0.883 0.921
+wait 1500
+shot 08_auto_closed
+tap 0.93 0.948
+wait 2000
+shot 09_menu
+tap 0.334 0.914
+wait 2500
+shot 10_rules
+eval (()=>{const e=document.getElementById('rules');return e?{visible:getComputedStyle(e).display, text:e.innerText}:null})()
+eval [...document.querySelectorAll('#rules img')].map(i=>i.getAttribute('src')).join(' | ')
+eval (()=>{const els=[...document.querySelectorAll('#rules, #rules *')].filter(e=>e.scrollHeight>e.clientHeight+20&&getComputedStyle(e).overflowY!='visible');window.__sc=els[0];return els.map(e=>(e.id||e.className)+':'+e.scrollHeight+'/'+e.clientHeight)})()
+eval (window.__sc.scrollTop=600, window.__sc.scrollTop)
+wait 800
+shot 11_rules_2
+eval (window.__sc.scrollTop=1200, window.__sc.scrollTop)
+wait 800
+shot 12_rules_3
+eval (window.__sc.scrollTop=99999, window.__sc.scrollTop)
+wait 800
+shot 13_rules_4
+tap 0.909 0.049
+wait 1500
+shot 14_rules_closed
+tap 0.93 0.948
+wait 2000
+tap 0.666 0.914
+wait 2500
+shot 15_paytable_1
+eval (()=>{const e=document.getElementById('paytable');return e?{d:getComputedStyle(e).display,t:e.innerText}:[...document.querySelectorAll('[id]')].filter(x=>x.offsetParent).map(x=>x.id).join(',')})()
+eval (()=>{const els=[...document.querySelectorAll('#paytable, #paytable *')].filter(e=>e.scrollHeight>e.clientHeight+20&&getComputedStyle(e).overflowY!='visible');window.__sc=els[0];return els.map(e=>(e.id||e.className)+':'+e.scrollHeight+'/'+e.clientHeight)})()
+eval (window.__sc.scrollTop=600,1)
+wait 800
+shot 16_paytable_2
+eval (window.__sc.scrollTop=1200,1)
+wait 800
+shot 17_paytable_3
+eval (window.__sc.scrollTop=1800,1)
+wait 800
+shot 18_paytable_4
+eval (window.__sc.scrollTop=99999,window.__sc.scrollTop)
+wait 800
+shot 19_paytable_5
+tap 0.909 0.049
+wait 1500
+tap 0.5 0.891
+wait 7000
+tap 0.5 0.891
+wait 7000
+shot 20_after_2spins
+tap 0.93 0.948
+wait 2000
+tap 0.5 0.914
+wait 5000
+shot 21_history
+eval (()=>{const e=document.getElementById('betHistory');return e?e.innerText.slice(0,3000):'none'})()
+tap 0.917 0.044
+wait 1500
+shot 22_after_hist_close
+tap 0.832 0.914
+wait 1500
+tap 0.5 0.891
+wait 7000
+tap 0.5 0.891
+wait 7000
+shot 23_after_2spins
+tap 0.93 0.948
+wait 2000
+tap 0.5 0.914
+wait 6000
+shot 24_history
+eval (()=>{const e=document.getElementById('betHistory');return e?e.innerText.slice(0,3000):'none'})()
+eval performance.getEntriesByType('resource').filter(e=>/betHistory|lobby/.test(e.name)).map(e=>e.name.replace(/(sid|token)=[a-f0-9]+/g,'$1=…')+' status='+e.responseStatus)
+eval (async()=>{try{const r=await fetch('https://lobby-qa.hoyou.xyz/betHistoryDetail.action?code=s7Dragons');return 'single-slash status '+r.status}catch(e){return 'single-slash ERR '+e.message}})()
+quit

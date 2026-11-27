@@ -1,0 +1,37 @@
+[
+ {
+  "dir": "open",
+  "url": "wss://wsslot-qa.hoyou.xyz/s",
+  "at": 1795759923136
+ },
+ {
+  "dir": "sent",
+  "at": 1795759923356,
+  "data": "1001.{\"channel\":\"web\",\"token\":null,\"serialNo\":\"2026-11-27T06:12:03.354Z,0.43576924151648777\"}"
+ },
+ {
+  "dir": "recv",
+  "at": 1795759923515,
+  "data": "1001.{\"code\":0,\"sessionId\":\"c1d3024a8cae44b78050a36cbe2592b7\",\"token\":\"acae566b0141498b8b9f2c0ae493ac09\",\"acct\":{\"acctId\":\"TESTPLAYER165\",\"acctName\":\"TESTPLAYER165\",\"merchant\":\"TEST\",\"currency\":\"PTS\",\"balance\":500000000}}"
+ },
+ {
+  "dir": "sent",
+  "at": 1795759923559,
+  "data": "4110.{\"gameCode\":\"s7Dragons\",\"sessionId\":\"c1d3024a8cae44b78050a36cbe2592b7\",\"language\":\"en_US\",\"token\":\"acae566b0141498b8b9f2c0ae493ac09\",\"serialNo\":\"2026-11-27T06:12:03.511Z,0.9027569761086713\"}"
+ },
+ {
+  "dir": "recv",
+  "at": 1795759923727,
+  "data": "4110.{\"code\":0,\"timeStamp\":1795759923597,\"time\":1795759923598,\"gameCode\":\"s7Dragons\",\"setting\":{\"line\":243,\"lineBet\":[1,2,3],\"domination\":[0.02,0.04,0.06,0.08,0.1,0.2,0.4,0.6,0.8,1,2,50,100,150,200],\"defaultLineBet\":1.00,\"defaultDomination\":0.02,\"waysCredit\":[25,30],\"buyFeature\":[]},\"debug\":false,\"freeSpinUncompleted\":0,\"freeSpinMultiply\":0,\"remainingCount\":0,\"bonusRoundUncompleted\":0,\"bonusRoundNo\":0,\"bonusRoundMultiply\":0,\"backHome\":false,\"buyFeatureSetting\":{\"buyFeature\":[],\"maxBuyDenoms\":[]},\"gameStatus\":654}"
+ },
+ {
+  "dir": "sent",
+  "at": 1795759953508,
+  "data": "6.{\"sessionId\":\"c1d3024a8cae44b78050a36cbe2592b7\",\"clientVersion\":\"\",\"token\":\"acae566b0141498b8b9f2c0ae493ac09\",\"serialNo\":\"2026-11-27T06:12:33.460Z,0.564506816602333\"}"
+ },
+ {
+  "dir": "recv",
+  "at": 1795759953621,
+  "data": "6.{\"code\":0,\"time\":1795759953543,\"timeMillis\":1795759953543,\"timeZone\":\"+0800\",\"offset\":0}"
+ }
+]

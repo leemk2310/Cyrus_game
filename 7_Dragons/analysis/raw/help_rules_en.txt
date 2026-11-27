@@ -1,0 +1,35 @@
+[HELP_PAGE] GAME RULES
+[SD_HELP_INTRO_WAYS_WIN] Main games ${maingame} Ways. Free games ${freegame} Ways.
+[HELP_HOW_TO_PLAY] HOW TO PLAY
+[SD_HELP_INTRO_BETTING_FIXED_WAYS_WIN] The betting is fixed at main games ${maingame} Ways, free games ${freegame} Ways.
+[HELP_BET_MINUS_TEXT] Click the ${img} button to decrease the bet.
+[HELP_BET_PLUS_TEXT] Click the ${img} button to increase the bet.
+[HELP_SPIN_TEXT] To initiate the game, click the ${img} button.
+[HELP_HOW_TO_AUTO_SPIN_TITLE] AUTO SPIN FEATURE
+[HELP_AUTOSPIN_START] To play with auto spin option, click the ${start} button to show ${autospinpanel}.
+[HELP_AUTOSPIN_INITIATE] To initiate the game with auto spin, choose how many spins to play at the current bet settings.
+[HELP_AUTOSPIN_TURBO] By default, the auto spin option is disable with fast spin option. To toggle the fast spin option, click the ${img} button.
+[HELP_AUTOSPIN_STOP] To disable the auto spin, click the ${img} button.
+[HELP_GAME_OPTION_TITLE] GAME OPTION
+[HELP_GAME_MENU] To access the following game options click on the ${img} button.
+[HELP_GAME_EXIT] EXIT GAME – click to exit the game
+[HELP_GAME_SOUND] SPEAKER - click on toggle the game sound ON/OFF
+[HELP_GAME_HELP] GAME RULES - click to view how to play
+[HELP_GAME_BET_HISTORY] BET HISTORY - click to view your bet history
+[HELP_GAME_RULES] PAYTABLE - click to view game details
+[HELP_GAME_CLOSE_MENU] CLOSE GAME OPTION - click to close the game option
+[HELP_RULES_TITLE] RULES
+[SD_HELP_RULES_WAY_WIN_SHOW_ON_PAYTABLE] Ways wins are awarded to adjacent symbol combinations from left to right, starting from leftmost reel. Ways win are combined and added.
+[HELP_RULES_MALFUNCTION] Malfunction voids all pays and plays.
+[HELP_RULES_PAYOUTS] All payouts are subject to the paytable shown in the game.
+[HELP_WILD_SYMBOL] WILD SYMBOL
+[SD_HELP_WILD_EXPLAIN] ${img} Substitutes for all symbols except   Scatter and ${img2}  
+[SD_SPECIAL_SYMBOL_BOUGHT_GAMES_INSTR1] Appears in reels 2, 3 and 4 only.
+[SD_SPECIAL_SYMBOL_BOUGHT_GAMES_INSTR2] Substitute for all symbols except scatters.
+[SD_SPECIAL_SYMBOL_BOUGHT_GAMES_INSTR3] If one or more gold dragon substitute in a win the pay for that win is multiplied by 1,2,3,5,8,10,15,30 or 40.
+[HELP_SCATTER_SYMBOL] SCATTER SYMBOL
+[SD_HELP_SCATTER_EXPLAIN] 3 or more adjacent symbol ${img} on reels triggers free games, starting from the leftmost reel.
+[SD_HELP_FREE_GAME_EXPLAIN] ${img} Appears on reels 2, 3 and 4 only.
+[HELP_OTHERS_TITLE] OTHERS
+[HELP_OTHERS_NETWORK_ISSUE] Whenever there is a network interruption such as disconnection, the system will close the game and display the message of "Connection Error".
+[HELP_OTHERS_SPACEBAR] Desktop players can use the spacebar to start/quick stop the game.

@@ -1,0 +1,21 @@
+{
+  "name": "golden-fa-automation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright automation for Golden Fa (sGoldenFa) slot game",
+  "scripts": {
+    "test": "playwright test --grep-invert @live",
+    "test:live": "playwright test --grep @live --workers=1",
+    "test:all": "npm run test && npm run test:live",
+    "test:freeround": "playwright test tests/freeround",
+    "test:headed": "playwright test --grep-invert @live --headed --workers=1",
+    "update-snapshots": "playwright test --grep-invert @live --update-snapshots",
+    "typecheck": "tsc --noEmit -p .",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.49.1",
+    "@types/node": "20.17.10",
+    "typescript": "5.7.2"
+  }
+}

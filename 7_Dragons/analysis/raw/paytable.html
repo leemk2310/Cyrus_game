@@ -1,0 +1,186 @@
+<!-- 7 Dragons paytable — gen1 beta_slotwebapp/s7Dragons/paytable (7 slides) as sections of the house layout.
+     SD_* texts are gen1's own strings (game-locale/, all 17 langs); values come from config.json
+     (gen1 s7Dragons-config paytable.symbols). -->
+<div id="paytable" class="paytable-rules popup">
+    <header>
+        <div class="container">
+            <div class="header-title">
+                <translate>PAYTABLE</translate>
+            </div>
+            <div class="close-button">
+                <img src="./@assetsPath@/Menu/close_icon.webp">
+            </div>
+        </div>
+    </header>
+    <div class="main-content">
+        <div class="container">
+            <div class="payline-title">
+                <translate>SYMBOL_PAYOUT_VALUES</translate>
+            </div>
+            <!-- Symbols (gen1 slides 1-2) -->
+            <section class="symbol border-bottom">
+                <ul class="content-text">
+                    <li><translate>SD_ALL_WINS_BEGIN_WITH_LEFTMOST_INSTRUCTION</translate></li>
+                </ul>
+                <div class="symbol-wrap">
+                    <div class="symbol-container" data-symbol-name="scatter">
+                        <div class="symbol-desc">
+                            <div class="sym-title" style="display: none;">SCATTER</div>
+                            <translate>SD_PAYTABLE_SCATTER_INSTUCTION</translate>
+                        </div>
+                    </div>
+                </div>
+                <div class="symbol-wrap">
+                    <div class="symbol-container" data-symbol-name="phoenix"></div>
+                    <div class="symbol-container" data-symbol-name="lion"></div>
+                    <div class="symbol-container" data-symbol-name="fish"></div>
+                    <div class="symbol-container" data-symbol-name="turtle"></div>
+                    <div class="symbol-container" data-symbol-name="angpow"></div>
+                    <div class="symbol-container" data-symbol-name="A"></div>
+                    <div class="symbol-container" data-symbol-name="K"></div>
+                    <div class="symbol-container" data-symbol-name="Q"></div>
+                    <div class="symbol-container" data-symbol-name="J"></div>
+                    <div class="symbol-container" data-symbol-name="10"></div>
+                    <div class="symbol-container" data-symbol-name="9"></div>
+                </div>
+            </section>
+            <!-- Special symbol (gen1 slide 3) -->
+            <section class="free-spin border-bottom">
+                <div class="content-title">
+                    <translate>SD_SPECIAL_SYMBOL_PAYOUT_TITLE</translate>
+                </div>
+                <div class="content-desc">
+                    <div class="text-center">
+                        <img src="./@assetsPath@/shared/paytable-rules/img/dwhite_p3.webp" style="width: 12%;">
+                        <img src="./@assetsPath@/shared/paytable-rules/img/dred_p3.webp" style="width: 12%;">
+                        <img src="./@assetsPath@/shared/paytable-rules/img/dgrey_p3.webp" style="width: 12%;">
+                        <img src="./@assetsPath@/shared/paytable-rules/img/dpurple_p3.webp" style="width: 12%;">
+                        <img src="./@assetsPath@/shared/paytable-rules/img/dblue_p3.webp" style="width: 12%;">
+                        <img src="./@assetsPath@/shared/paytable-rules/img/dyellow_p3.webp" style="width: 12%;">
+                        <img src="./@assetsPath@/shared/paytable-rules/img/dgreen_p3.webp" style="width: 12%;">
+                    </div>
+                    <p class="text-center">
+                        <translate>SD_SPECIAL_SYMBOL_WILD</translate>
+                        <img class="align-middle" src="./@assetsPath@/shared/paytable-rules/img/dgold_p3.webp" style="height: 2.5em;">
+                        <translate>SD_SPECIAL_SYMBOL_WILD_EXTRA</translate>
+                    </p>
+                    <div class="content-title">
+                        <translate>SD_SPECIAL_SYMBOL_FREE_GAMES</translate>
+                    </div>
+                    <div class="text-center">
+                        <img src="./@assetsPath@/shared/paytable-rules/img/dwhite_p3.webp" style="width: 12%;">
+                        <img src="./@assetsPath@/shared/paytable-rules/img/dred_p3.webp" style="width: 12%;">
+                        <img src="./@assetsPath@/shared/paytable-rules/img/dgrey_p3.webp" style="width: 12%;">
+                        <img src="./@assetsPath@/shared/paytable-rules/img/dpurple_p3.webp" style="width: 12%;">
+                        <img src="./@assetsPath@/shared/paytable-rules/img/dblue_p3.webp" style="width: 12%;">
+                        <img src="./@assetsPath@/shared/paytable-rules/img/dyellow_p3.webp" style="width: 12%;">
+                        <img src="./@assetsPath@/shared/paytable-rules/img/dgreen_p3.webp" style="width: 12%;">
+                    </div>
+                    <p class="text-center"><translate>SD_SPECIAL_SYMBOL_FREE_GAMES_INSTRUCTION</translate></p>
+                    <div class="content-title">
+                        <translate>SD_SPECIAL_SYMBOL_BOUGHT_GAMES_TITLE</translate>
+                    </div>
+                    <div class="text-center">
+                        <img src="./@assetsPath@/shared/paytable-rules/img/dgold_p3.webp" style="width: 12%;">
+                    </div>
+                    <ul class="content-text">
+                        <li><translate>SD_SPECIAL_SYMBOL_BOUGHT_GAMES_INSTR1</translate></li>
+                        <li><translate>SD_SPECIAL_SYMBOL_BOUGHT_GAMES_INSTR2</translate></li>
+                        <li><translate>SD_SPECIAL_SYMBOL_BOUGHT_GAMES_INSTR3</translate></li>
+                    </ul>
+                </div>
+            </section>
+            <!-- Feature games: the dragon pick (gen1 slide 4) -->
+            <section class="free-spin border-bottom">
+                <div class="content-title">
+                    <translate>SD_GOLD_REELS_PAYOUT_TITLE</translate>
+                </div>
+                <div class="content-desc">
+                    <p class="text-center">
+                        <translate img="<img class='align-middle' src='./@assetsPath@/shared/paytable-rules/img/mini_coin_p4.webp' style='height: 1.5em;'>">SD_FEATURE_GAME_INSTR_LINE1</translate><br>
+                        <translate>SD_FEATURE_GAME_INSTR_LINE2</translate>
+                    </p>
+                    <div class="text-center">
+                        <img src="./@assetsPath@/shared/paytable-rules/img/dwhite_p4.webp" style="width: 13%;">
+                        <img src="./@assetsPath@/shared/paytable-rules/img/dred_p4.webp" style="width: 13%;">
+                        <img src="./@assetsPath@/shared/paytable-rules/img/dgrey_p4.webp" style="width: 13%;">
+                        <img src="./@assetsPath@/shared/paytable-rules/img/dpurple_p4.webp" style="width: 13%;">
+                        <img src="./@assetsPath@/shared/paytable-rules/img/dblue_p4.webp" style="width: 13%;">
+                        <img src="./@assetsPath@/shared/paytable-rules/img/dyellow_p4.webp" style="width: 13%;">
+                        <img src="./@assetsPath@/shared/paytable-rules/img/dgreen_p4.webp" style="width: 13%;">
+                    </div>
+                    <p class="text-center">
+                        <translate>SD_FEATURE_GAME_INSTR2_LINE1</translate><br>
+                        <translate>SD_FEATURE_GAME_INSTR2_LINE2</translate>
+                    </p>
+                </div>
+            </section>
+            <!-- Base & feature reels (gen1 slide 5) -->
+            <section class="free-spin border-bottom">
+                <div class="content-title">
+                    <translate>SD_REELS_PAYOUT_TITLE</translate>
+                </div>
+                <table style="width: 100%; text-align: center;">
+                    <tr>
+                        <td style="width: 50%;">
+                            <img src="./@assetsPath@/shared/paytable-rules/img/base_reels.webp" style="width: 80%;">
+                            <p><translate>SD_BASE_REELS_1_5</translate><br><translate>SD_BASE_REELS_COLOR</translate></p>
+                        </td>
+                        <td style="width: 50%;">
+                            <img src="./@assetsPath@/shared/paytable-rules/img/feature_reels.webp" style="width: 80%;">
+                            <p><span class="color--1"><translate>SD_FEATURE_REELS</translate></span> 1-5<br><translate>SD_GOLD_REELS_COLOR</translate></p>
+                        </td>
+                    </tr>
+                </table>
+            </section>
+            <!-- 243 ways (gen1 slide 6) -->
+            <section class="way border-bottom">
+                <div class="content-title">
+                    <span class="color--1">243</span> <translate>SD_WAYS_WIN</translate>
+                </div>
+                <table style="width: 100%; text-align: center;">
+                    <tr>
+                        <td style="width: 33%;">2 OF KIND<br><img src="./@assetsPath@/shared/paytable-rules/img/ways/mgway01.webp" style="width: 80%;"></td>
+                        <td style="width: 33%;">3 OF KIND<br><img src="./@assetsPath@/shared/paytable-rules/img/ways/mgway02.webp" style="width: 80%;"></td>
+                        <td style="width: 33%;">4 OF KIND<br><img src="./@assetsPath@/shared/paytable-rules/img/ways/mgway03.webp" style="width: 80%;"></td>
+                    </tr>
+                    <tr>
+                        <td>5 OF KIND<br><img src="./@assetsPath@/shared/paytable-rules/img/ways/mgway04.webp" style="width: 80%;"></td>
+                        <td>NO WIN<br><img src="./@assetsPath@/shared/paytable-rules/img/ways/mgway05.webp" style="width: 80%;"></td>
+                        <td></td>
+                    </tr>
+                </table>
+                <ul class="content-text">
+                    <li><translate>SD_WAYS_WIN_RULE_1</translate> <translate>SD_WAYS_WIN_RULE_2</translate></li>
+                    <li><translate>SD_WAYS_WIN_RULE_3</translate> <translate>SD_WAYS_WIN_RULE_4</translate></li>
+                </ul>
+            </section>
+            <!-- 576 ways (gen1 slide 7) -->
+            <section class="way">
+                <div class="content-title">
+                    <span class="color--1">576</span> <translate>SD_WAYS_WIN</translate>
+                </div>
+                <table style="width: 100%; text-align: center;">
+                    <tr>
+                        <td style="width: 33%;">2 OF KIND<br><img src="./@assetsPath@/shared/paytable-rules/img/ways/fgway01.webp" style="width: 80%;"></td>
+                        <td style="width: 33%;">3 OF KIND<br><img src="./@assetsPath@/shared/paytable-rules/img/ways/fgway02.webp" style="width: 80%;"></td>
+                        <td style="width: 33%;">4 OF KIND<br><img src="./@assetsPath@/shared/paytable-rules/img/ways/fgway03.webp" style="width: 80%;"></td>
+                    </tr>
+                    <tr>
+                        <td>5 OF KIND<br><img src="./@assetsPath@/shared/paytable-rules/img/ways/fgway04.webp" style="width: 80%;"></td>
+                        <td>NO WIN<br><img src="./@assetsPath@/shared/paytable-rules/img/ways/fgway05.webp" style="width: 80%;"></td>
+                        <td></td>
+                    </tr>
+                </table>
+                <ul class="content-text">
+                    <li><translate>SD_WAYS_WIN_RULE_1</translate> <translate>SD_WAYS_WIN_RULE_2</translate></li>
+                    <li><translate>SD_WAYS_WIN_RULE_3</translate> <translate>SD_WAYS_WIN_RULE_4</translate></li>
+                </ul>
+                <div class="text-center">
+                    <p><translate>PAYTABLE_TOOLTIP</translate><br><translate>PAYTABLE_MALFUNCTION_WARNING</translate></p>
+                </div>
+            </section>
+            <div style="margin-bottom: 10em;"></div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,154 @@
+<!-- 7 Dragons rules — gen1 beta_slotwebapp/s7Dragons/help in the house layout: gen1's intro and fixed-ways
+     line, the shared how-to-play / auto-spin / options / rules / others sections, and gen1's wild and scatter
+     sections (SD_* = gen1's own strings, game-locale/). -->
+<div id="rules" class="paytable-rules popup">
+    <header>
+        <div class="container">
+            <div class="header-title">
+                <translate>HELP_PAGE</translate>
+            </div>
+            <div class="close-button">
+                <img src="./@assetsPath@/Menu/close_icon.webp">
+            </div>
+        </div>
+    </header>
+    <div class="main-content">
+        <div class="container">
+            <p>
+                <translate maingame="243" freegame="576">SD_HELP_INTRO_WAYS_WIN</translate>
+            </p>
+            <section class="how-to-play">
+                <div class="content-title color--1">
+                    <translate>HELP_HOW_TO_PLAY</translate>
+                </div>
+                <ol>
+                    <li>
+                        <translate maingame="243" freegame="576">SD_HELP_INTRO_BETTING_FIXED_WAYS_WIN</translate>
+                    </li>
+                    <li>
+                        <translate img="<img class='align-middle' src='./@assetsPath@/Menu/btn_minus.webp' style='zoom: 0.4'>">HELP_BET_MINUS_TEXT</translate>
+                    </li>
+                    <li>
+                        <translate img="<img class='align-middle' src='./@assetsPath@/Menu/btn_plus.webp' style='zoom: 0.4'>">HELP_BET_PLUS_TEXT</translate>
+                    </li>
+                    <li>
+                        <translate img="<img class='align-middle' src='./@assetsPath@/Menu/spin_button.webp' style='zoom: 0.6'>">HELP_SPIN_TEXT</translate>
+                    </li>
+                </ol>
+            </section>
+            <section class="auto-spin">
+                <div class="content-title color--1">
+                    <translate>HELP_HOW_TO_AUTO_SPIN_TITLE</translate>
+                </div>
+                <ol>
+                    <li>
+                        <translate start="<img class='align-middle' src='./@assetsPath@/Menu/autoplay.webp' style='zoom: 0.4'>" autospinpanel="<img class='align-middle' src='./@assetsPath@/Menu/autoSpinBar.webp' style='zoom: 0.3; max-width: 100%;'>">HELP_AUTOSPIN_START</translate>
+                    </li>
+                    <li>
+                        <translate>HELP_AUTOSPIN_INITIATE</translate>
+                    </li>
+                    <li>
+                        <translate img="<img class='align-middle' src='./@assetsPath@/Menu/fast_spin.webp' style='zoom: 0.4'>">HELP_AUTOSPIN_TURBO</translate>
+                    </li>
+                    <li>
+                        <translate img="<img class='align-middle' src='./@assetsPath@/Menu/stop_button.webp' style='zoom: 0.6'>">HELP_AUTOSPIN_STOP</translate>
+                    </li>
+                </ol>
+            </section>
+            <section class="game-option">
+                <div class="content-title color--1">
+                    <translate>HELP_GAME_OPTION_TITLE</translate>
+                </div>
+                <p>
+                    <translate img="<img class='align-middle' src='./@assetsPath@/Menu/menu_button.webp' style='zoom: 0.3'>">HELP_GAME_MENU</translate>
+                </p>
+                <img id="rules-menu-bar" class='align-middle' src='./@assetsPath@/Menu/menu_bar.webp' style='zoom: 0.3; max-width: 100%;'>
+                <ol>
+                    <li id="rules-game-exit">
+                        <translate>HELP_GAME_EXIT</translate>
+                    </li>
+                    <li>
+                        <translate>HELP_GAME_SOUND</translate>
+                    </li>
+                    <li>
+                        <translate>HELP_GAME_HELP</translate>
+                    </li>
+                    <li>
+                        <translate>HELP_GAME_BET_HISTORY</translate>
+                    </li>
+                    <li>
+                        <translate>HELP_GAME_RULES</translate>
+                    </li>
+                    <li>
+                        <translate>HELP_GAME_CLOSE_MENU</translate>
+                    </li>
+                </ol>
+            </section>
+            <section class="rules">
+                <div class="content-title color--1">
+                    <translate>HELP_RULES_TITLE</translate>
+                </div>
+                <ul>
+                    <li>
+                        <translate>SD_HELP_RULES_WAY_WIN_SHOW_ON_PAYTABLE</translate>
+                    </li>
+                    <li>
+                        <translate>HELP_RULES_MALFUNCTION</translate>
+                    </li>
+                    <li>
+                        <translate>HELP_RULES_PAYOUTS</translate>
+                    </li>
+                </ul>
+            </section>
+            <section class="wild">
+                <div class="content-title color--1">
+                    <translate>HELP_WILD_SYMBOL</translate>
+                </div>
+                <ul>
+                    <li>
+                        <translate img="<img class='align-middle' src='./@assetsPath@/shared/paytable-rules/img/help_wild_list.webp' style='max-width: 100%;'>" img2="<img class='align-middle' src='./@assetsPath@/shared/paytable-rules/img/dgold_p3.webp' style='height: 2em;'>">SD_HELP_WILD_EXPLAIN</translate>
+                    </li>
+                    <li>
+                        <img class="align-middle" src="./@assetsPath@/shared/paytable-rules/img/dgold_p3.webp" style="height: 2em;">
+                        <translate>SD_SPECIAL_SYMBOL_BOUGHT_GAMES_INSTR1</translate>
+                    </li>
+                    <li>
+                        <img class="align-middle" src="./@assetsPath@/shared/paytable-rules/img/dgold_p3.webp" style="height: 2em;">
+                        <translate>SD_SPECIAL_SYMBOL_BOUGHT_GAMES_INSTR2</translate>
+                    </li>
+                    <li>
+                        <img class="align-middle" src="./@assetsPath@/shared/paytable-rules/img/dgold_p3.webp" style="height: 2em;">
+                        <translate>SD_SPECIAL_SYMBOL_BOUGHT_GAMES_INSTR3</translate>
+                    </li>
+                </ul>
+            </section>
+            <section class="scatter">
+                <div class="content-title color--1">
+                    <translate>HELP_SCATTER_SYMBOL</translate>
+                </div>
+                <ul>
+                    <li>
+                        <translate img="<img class='align-middle' src='./@assetsPath@/shared/paytable-rules/img/scatter.webp' style='height: 2.5em;'>">SD_HELP_SCATTER_EXPLAIN</translate>
+                    </li>
+                    <li>
+                        <translate img="<img class='align-middle' src='./@assetsPath@/shared/paytable-rules/img/help_wild_list.webp' style='max-width: 100%;'>">SD_HELP_FREE_GAME_EXPLAIN</translate>
+                    </li>
+                </ul>
+            </section>
+            <section class="other">
+                <div class="content-title color--1">
+                    <translate>HELP_OTHERS_TITLE</translate>
+                </div>
+                <ul>
+                    <li>
+                        <translate>HELP_OTHERS_NETWORK_ISSUE</translate>
+                    </li>
+                    <li>
+                        <translate>HELP_OTHERS_SPACEBAR</translate>
+                    </li>
+                </ul>
+            </section>
+            <div style="margin-bottom: 10em;"></div>
+        </div>
+    </div>
+</div>

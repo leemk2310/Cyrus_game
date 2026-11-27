@@ -1,0 +1,22 @@
+# Dependencies & build output
+node_modules/
+test-results*/
+playwright-report/
+blob-report/
+*.log
+.env
+
+# Evidence, screenshots, videos (kept local only)
+**/evidence/
+**/screenshots/
+**/__screenshots__/
+7_Dragons/analysis/shots/
+7_Dragons/analysis/video/
+*.png
+*.jpg
+*.jpeg
+*.webm
+*.mp4
+
+# Office lock files
+~$*

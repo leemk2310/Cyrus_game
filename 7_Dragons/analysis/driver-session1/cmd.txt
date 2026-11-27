@@ -1,0 +1,8 @@
+wait 40000
+tap 0.5 0.825
+wait 8000
+shot 02_main
+tap 0.5 0.891
+wait 8000
+shot 03_after_spin
+quit

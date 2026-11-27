@@ -1,0 +1,7 @@
+wait 40000
+tap 0.5 0.825
+wait 8000
+tap 0.134 0.874
+wait 3000
+shot 05_turbo_s3
+hunt 800
