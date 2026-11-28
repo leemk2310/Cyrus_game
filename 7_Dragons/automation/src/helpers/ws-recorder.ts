@@ -30,6 +30,14 @@ export class WsRecorder {
     return this.received.find((f) => f.cmd === cmd)?.body;
   }
 
+  featureRequests(): Record<string, any>[] {
+    return this.sent.filter((f) => f.cmd === '999').map((f) => f.body);
+  }
+
+  featureResponses(): Record<string, any>[] {
+    return this.received.filter((f) => f.cmd === '999').map((f) => f.body);
+  }
+
   receivedCommands(): string[] {
     return [...new Set(this.received.map((f) => f.cmd))];
   }

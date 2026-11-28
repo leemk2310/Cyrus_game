@@ -1,0 +1,22 @@
+{
+  "name": "long-long-long-automation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright automation for Long Long Long (sLongX3) slot game",
+  "scripts": {
+    "test": "playwright test --grep-invert @live",
+    "test:live": "playwright test --grep @live --workers=1",
+    "test:all": "npm run test && npm run test:live",
+    "evidence": "node scripts/collect-evidence.mjs",
+    "progress": "node scripts/progress.mjs",
+    "test:headed": "playwright test --grep-invert @live --headed --workers=1",
+    "update-snapshots": "playwright test --grep-invert @live --update-snapshots",
+    "typecheck": "tsc --noEmit -p .",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.49.1",
+    "@types/node": "20.17.10",
+    "typescript": "5.7.2"
+  }
+}

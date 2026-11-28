@@ -1,12 +1,12 @@
 import { defineConfig, devices } from '@playwright/test';
 
 /**
- * Golden Fa is portrait-first, so the main project emulates a phone.
+ * 7 Dragons is portrait-first, so the main project emulates a phone.
  * Tests tagged @desktop (Spacebar, desktop layout) run on a 1920x1080 desktop project.
  */
 export default defineConfig({
   testDir: './tests',
-  // Software WebGL + video recording: full Free Round flows took ~230 s, past the old 180 s limit.
+  // Software WebGL + video recording is slow; long flows raise this per test with test.setTimeout.
   timeout: 300_000,
   expect: {
     timeout: 15_000,
@@ -34,7 +34,7 @@ export default defineConfig({
       name: 'desktop',
       use: { ...devices['Desktop Chrome'], viewport: { width: 1920, height: 1080 } },
       grep: /@desktop/,
-      // 1920x1080 software rendering + video: FR_TC_024 needed ~435 s and SPIN_TC_007 ~330 s incl. teardown.
+      // 1920x1080 software rendering + video is much slower than the phone viewport.
       timeout: 600_000,
     },
   ],

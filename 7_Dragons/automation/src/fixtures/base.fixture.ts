@@ -1,12 +1,10 @@
 import { test as base, expect } from '@playwright/test';
-import { EventBus } from '../helpers/event-bus';
 import { WsRecorder } from '../helpers/ws-recorder';
 import { GamePage } from '../pages/game.page';
 import { BetHistoryPopup, PaytablePopup, RulesPopup } from '../pages/info-popups.page';
 
 interface GameFixtures {
   game: GamePage;
-  eventBus: EventBus;
   wsRecorder: WsRecorder;
   rules: RulesPopup;
   paytable: PaytablePopup;
@@ -19,7 +17,6 @@ interface GameFixtures {
  */
 export const test = base.extend<GameFixtures>({
   game: async ({ page }, use) => use(new GamePage(page)),
-  eventBus: async ({ page }, use) => use(new EventBus(page)),
   wsRecorder: async ({ page }, use) => {
     const recorder = new WsRecorder();
     recorder.attach(page);

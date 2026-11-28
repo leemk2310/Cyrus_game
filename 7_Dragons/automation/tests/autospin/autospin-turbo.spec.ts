@@ -1,199 +1,89 @@
+import { AUTO_SPIN_OPTIONS } from '../../src/data/game.data';
 import { test, expect } from '../../src/fixtures/base.fixture';
-import { envConfig } from '../../src/config/env.config';
 import { expectUnchangedFor } from '../../src/helpers/assertions';
-import { MockSlotServer } from '../../src/mocks/mock-slot-server';
-import { round2 } from '../../src/data/game.data';
+import { openMockGame } from '../../src/helpers/sessions';
+import type { AutoSpinOption } from '../../src/pages/game.page';
 
-test.describe('AUTO SPIN & TURBO @mock', () => {
-  test('GFA_AUTO_TC_003 — Auto 5 lượt quay đúng 5 ván rồi dừng', async ({ game, page }) => {
-    const server = new MockSlotServer({ balance: 1000 });
-    await server.attach(page);
-    await game.open(envConfig.gameUrl);
-    await game.enterGame();
+const TC_BY_COUNT: Record<number, string> = { 5: '003', 10: '004', 25: '005', 50: '006', 100: '007' };
 
-    await game.startAutoSpin('5');
-    await expect.poll(() => server.spinRequests().length, { timeout: 90_000 }).toBe(5);
-    await expectUnchangedFor(() => server.spinRequests().length, 6_000, 'Auto spin must stop after 5 spins');
-    expect(server.spinRequests().every((r) => r.totalBet === 0.01)).toBe(true);
+test.describe('AUTO @mock', () => {
+  test('SD7_AUTO_TC_001/002 — mở panel Auto và đóng bằng ✕', async ({ page, game }) => {
+    const server = await openMockGame(page, game);
+    await game.openAutoPanel();
+    await expect(page).toHaveScreenshot('auto-panel.png', { clip: await game.regionClip('bottomPanel') });
+    await game.chooseAutoOption('close');
+    await expectUnchangedFor(() => server.spinRequests().length, 5_000, 'Đóng panel không được quay');
+    expect(server.spinRequests()).toHaveLength(0);
   });
 
-  test('GFA_AUTO_TC_005 — bấm Stop dừng Auto 25 giữa chừng', async ({ game, page }) => {
-    const server = new MockSlotServer({ balance: 1000 });
-    await server.attach(page);
-    await game.open(envConfig.gameUrl);
-    await game.enterGame();
+  for (const count of AUTO_SPIN_OPTIONS) {
+    test(`SD7_AUTO_TC_${TC_BY_COUNT[count]} — Auto ${count} quay đúng ${count} ván`, async ({ page, game }) => {
+      test.setTimeout(count * 8_000 + 180_000);
+      const server = await openMockGame(page, game);
+      if (count > 5) await game.toggleTurbo();
+      await game.startAutoSpin(String(count) as AutoSpinOption);
+      await expect.poll(() => server.spinRequests().length, { timeout: count * 8_000 }).toBe(count);
+      await expectUnchangedFor(() => server.spinRequests().length, 8_000, 'Auto phải dừng');
+    });
+  }
 
-    await game.startAutoSpin('25');
-    await expect.poll(() => server.spinRequests().length, { timeout: 60_000 }).toBeGreaterThanOrEqual(3);
+  test('SD7_AUTO_TC_008 — Auto ∞ và Stop', async ({ page, game }) => {
+    const server = await openMockGame(page, game);
+    await game.startAutoSpin('infinite');
+    await expect.poll(() => server.spinRequests().length, { timeout: 90_000 }).toBeGreaterThanOrEqual(6);
     await game.stopAutoSpin();
-    const afterStop = server.spinRequests().length;
-    await expectUnchangedFor(() => server.spinRequests().length, 6_000, 'No new spin after Stop (current spin may finish)');
-    expect(server.spinRequests().length).toBeLessThanOrEqual(afterStop + 1);
-    expect(server.spinRequests().length).toBeLessThan(25);
+    const atStop = server.spinRequests().length;
+    await game.waitUntilIdle();
+    expect(server.spinRequests().length, 'tối đa 1 ván đang quay').toBeLessThanOrEqual(atStop + 1);
+    await expectUnchangedFor(() => server.spinRequests().length, 8_000, 'Không gửi thêm request');
   });
 
-  test('GFA_AUTO_TC_007 — Auto dừng khi hết tiền', async ({ game, page }) => {
-    const server = new MockSlotServer({ balance: 0.03 });
-    await server.attach(page);
-    await game.open(envConfig.gameUrl);
-    await game.enterGame();
-
+  test('SD7_AUTO_TC_009 — −/+ và Menu bị khóa khi Auto', async ({ page, game, rules }) => {
+    const server = await openMockGame(page, game);
     await game.startAutoSpin('10');
-    await expect.poll(() => server.spinRequests().length, { timeout: 60_000 }).toBe(3);
-    await expectUnchangedFor(() => server.spinRequests().length, 6_000, 'Auto spin must stop when balance < bet');
-    expect(server.spinResponses().at(-1)!.balance).toBe(0);
+    await expect.poll(() => server.spinRequests().length, { timeout: 30_000 }).toBeGreaterThanOrEqual(2);
+    await game.increaseBet();
+    await game.decreaseBet();
+    await game.increaseBet();
+    await game.tapMenuButton();
+    await page.waitForTimeout(1_000);
+    await game.tapMenuItem('rules');
+    await expect(rules.root, 'Menu không mở khi Auto').toBeHidden();
+    await expect.poll(() => server.spinRequests().length, { timeout: 120_000 }).toBe(10);
+    expect(server.spinRequests().every((r) => r.totalBet === 0.6)).toBe(true);
   });
+});
 
-  test('GFA_TURBO_TC_001/002 — bật / tắt Turbo', async ({ game, page }) => {
-    const server = new MockSlotServer();
-    await server.attach(page);
-    await game.open(envConfig.gameUrl);
-    await game.enterGame();
-
-    expect(await game.isTurboOn(), 'Turbo is off by default').toBe(false);
+test.describe('TURBO @mock', () => {
+  test('SD7_TURBO_TC_001 — bật / tắt Turbo', async ({ page, game }) => {
+    await openMockGame(page, game);
     await game.toggleTurbo();
     await expect.poll(() => game.isTurboOn()).toBe(true);
+    await expect(page).toHaveScreenshot('turbo-on.png', { clip: await game.regionClip('bottomPanel') });
     await game.toggleTurbo();
     await expect.poll(() => game.isTurboOn()).toBe(false);
   });
 
-  test('GFA_TURBO_TC_003 — Turbo không đổi kết quả', async ({ game, page }) => {
-    const server = new MockSlotServer().queuePaylines([1, 3, 1], [2, 2, 2], [0, 1, 1]);
-    await server.attach(page);
-    await game.open(envConfig.gameUrl);
-    await game.enterGame();
-    await game.toggleTurbo();
-    await expect.poll(() => game.isTurboOn()).toBe(true);
-
-    for (let i = 0; i < 3; i++) {
-      await game.spin(() => server.spinRequests().length);
-      await expect.poll(() => server.spinResponses().length).toBe(i + 1);
-    }
-    expect(server.spinResponses().map((r) => r.totalWin)).toEqual([0.05, 0.5, 0]);
-  });
-});
-
-/** Starts auto spin with N rounds and checks that exactly N spins are sent, then nothing more. */
-async function expectAutoSpinCount(server: MockSlotServer, rounds: number, perSpinMs: number) {
-  await expect
-    .poll(() => server.spinRequests().length, { message: `Auto ${rounds} must send ${rounds} spins`, timeout: rounds * perSpinMs })
-    .toBe(rounds);
-  await expectUnchangedFor(() => server.spinRequests().length, 8_000, `Auto spin must stop after ${rounds} spins`);
-}
-
-test.describe('AUTO SPIN — các lựa chọn còn lại @mock', () => {
-  test('GFA_AUTO_TC_002 — đóng panel Auto bằng ✕ không quay', async ({ game, page }) => {
-    const server = new MockSlotServer();
-    await server.attach(page);
-    await game.open(envConfig.gameUrl);
-    await game.enterGame();
-
-    await game.startAutoSpin('close');
-    await expectUnchangedFor(() => server.spinRequests().length, 5_000, 'Closing the auto panel must not spin');
-    expect(server.spinRequests()).toHaveLength(0);
-    await game.spin(() => server.spinRequests().length);
-    expect(server.spinRequests(), 'Game still playable after closing the panel').toHaveLength(1);
-  });
-
-  test('GFA_AUTO_TC_011 — Auto 10 quay đúng 10 ván rồi dừng', async ({ game, page }) => {
-    const server = new MockSlotServer({ balance: 1000 });
-    await server.attach(page);
-    await game.open(envConfig.gameUrl);
-    await game.enterGame();
-
-    await game.startAutoSpin('10');
-    await expectAutoSpinCount(server, 10, 15_000);
-    expect(server.spinResponses().at(-1)!.balance).toBe(round2(1000 - 10 * 0.01));
-  });
-
-  test('GFA_AUTO_TC_012 — Auto 50 quay đúng 50 ván rồi dừng (Turbo)', async ({ game, page }) => {
-    test.setTimeout(1_200_000);
-    const server = new MockSlotServer({ balance: 1000 });
-    await server.attach(page);
-    await game.open(envConfig.gameUrl);
-    await game.enterGame();
-    await game.toggleTurbo();
-    await expect.poll(() => game.isTurboOn()).toBe(true);
-
-    await game.startAutoSpin('50');
-    await expectAutoSpinCount(server, 50, 15_000);
-  });
-
-  test('GFA_AUTO_TC_013 — Auto 100 quay đúng 100 ván rồi dừng (Turbo)', async ({ game, page }) => {
-    test.setTimeout(2_400_000);
-    const server = new MockSlotServer({ balance: 1000 });
-    await server.attach(page);
-    await game.open(envConfig.gameUrl);
-    await game.enterGame();
-    await game.toggleTurbo();
-    await expect.poll(() => game.isTurboOn()).toBe(true);
-
-    await game.startAutoSpin('100');
-    await expectAutoSpinCount(server, 100, 15_000);
-  });
-
-  test('GFA_AUTO_TC_006 — Auto ∞ quay liên tục, Stop thì dừng', async ({ game, page }) => {
-    test.setTimeout(1_200_000);
-    const server = new MockSlotServer({ balance: 1000 });
-    await server.attach(page);
-    await game.open(envConfig.gameUrl);
-    await game.enterGame();
-    await game.toggleTurbo();
-    await expect.poll(() => game.isTurboOn()).toBe(true);
-
-    await game.startAutoSpin('infinite');
-    await expect.poll(() => server.spinRequests().length, { timeout: 30 * 15_000 }).toBeGreaterThanOrEqual(30);
-    await game.stopAutoSpin();
-    const afterStop = server.spinRequests().length;
-    await expectUnchangedFor(() => server.spinRequests().length, 8_000, 'No new spin after Stop (current spin may finish)');
-    expect(server.spinRequests().length).toBeLessThanOrEqual(afterStop + 1);
-  });
-
-  test('GFA_AUTO_TC_008 — khi Auto chạy, bấm −/+ không đổi mức cược', async ({ game, page }) => {
-    const server = new MockSlotServer({ balance: 1000 });
-    await server.attach(page);
-    await game.open(envConfig.gameUrl);
-    await game.enterGame();
-
-    await game.startAutoSpin('10');
-    await expect.poll(() => server.spinRequests().length, { timeout: 30_000 }).toBeGreaterThanOrEqual(2);
-    for (let i = 0; i < 3; i++) {
-      await game.increaseBet();
-      await page.waitForTimeout(700);
-      await game.decreaseBet();
-      await game.increaseBet();
-      await page.waitForTimeout(700);
-    }
-    await expectAutoSpinCount(server, 10, 15_000);
-    expect(server.spinRequests().map((r) => r.totalBet), 'Bet must stay 0.01 during auto spin').toEqual(new Array(10).fill(0.01));
-  });
-
-  test('GFA_AUTO_TC_009 — popup gợi ý fast autospin (TURBO_HINT) sau 10 lần bấm Spin', async ({ game, page }) => {
-    test.setTimeout(900_000);
-    const server = new MockSlotServer({ balance: 1000 });
-    await server.attach(page);
-    await game.open(envConfig.gameUrl);
-    await game.enterGame();
-
-    // The bundle opens TURBO_HINT on the 11th press when its counter is 10, but nothing increments that counter.
-    let hintShown = false;
-    for (let press = 1; press <= 12; press++) {
-      await game.waitUntilIdle();
-      const before = server.spinRequests().length;
-      await game.tapSpin();
-      await page.waitForTimeout(1_500);
-      if (server.spinRequests().length === before && (await game.isOrangeButtonAt('yes'))) {
-        hintShown = true;
-        await game.tapPopupButton('yes');
-        await expect.poll(() => game.isTurboOn(), { message: 'Yes on the hint must turn turbo on' }).toBe(true);
-        break;
+  test('SD7_TURBO_TC_002/003 — Turbo nhanh hơn và không đổi request', async ({ page, game }) => {
+    test.setTimeout(600_000);
+    const server = await openMockGame(page, game);
+    const measure = async (): Promise<number> => {
+      let total = 0;
+      for (let i = 0; i < 10; i++) {
+        const startedAt = Date.now();
+        await game.spin(() => server.spinRequests().length);
+        await game.waitUntilIdle(60_000, 600);
+        total += Date.now() - startedAt;
       }
-      await expect.poll(() => server.spinRequests().length, { message: `Press ${press} must spin` }).toBe(before + 1);
-    }
-    test.info().annotations.push({
-      type: 'TURBO_HINT',
-      description: hintShown ? 'Popup hiện và Yes bật Turbo' : 'Popup không xuất hiện sau 12 lần bấm Spin (bộ đếm tutorial trong code không bao giờ tăng)',
-    });
-    expect(await game.isTurboOn(), 'Turbo must stay off unless the player chose Yes').toBe(hintShown);
+      return total / 10;
+    };
+    const normal = await measure();
+    await game.toggleTurbo();
+    const turbo = await measure();
+    test.info().annotations.push({ type: 'timing', description: `normal ${normal.toFixed(0)} ms, turbo ${turbo.toFixed(0)} ms` });
+    expect(turbo).toBeLessThan(normal * 0.9);
+
+    const shape = (r: Record<string, any>) => ({ ...r, serialNo: undefined });
+    expect(shape(server.spinRequests()[10])).toEqual(shape(server.spinRequests()[0]));
   });
 });

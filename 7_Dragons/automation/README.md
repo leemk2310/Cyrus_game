@@ -1,52 +1,77 @@
-# Golden Fa — Automation (Playwright + TypeScript)
+# 7 Dragons — Automation (Playwright + TypeScript)
 
-Automation cho game **Golden Fa** (`sGoldenFa`, build `202611160824`). Danh sách TC được tự động hóa: [../AUTOMATION_TC_GOLDEN_FA.md](../AUTOMATION_TC_GOLDEN_FA.md).
+Automation cho game **7 Dragons** (`s7Dragons`, build `202611190928`). TC: [../TC_7DRAGONS.md](../TC_7DRAGONS.md).
+
+> **Trạng thái:** đã chạy 2026-11-27 → 28. Kết quả: [báo cáo](../REPORT_7DRAGONS_2026-11-28.md), trạng thái từng TC trong `../TC_7DRAGONS_STATUS.xlsx`.
+
+Theo dõi tiến trình một lượt đang chạy: ghi log bằng `... | tee ../evidence/runs/<tên>.log`, rồi `npm run progress` ở terminal khác.
 
 ## Cài đặt & chạy
 
 ```bash
-npm install
-npx playwright install chromium      # nếu máy chưa có Chromium của Playwright 1.49
-npm test                 # nhóm @mock + @desktop (server giả lập, ổn định, chạy tuần tự)
-npm run test:live        # nhóm @live: gọi server QA thật, chạy tuần tự (--workers=1)
-npm run test:freeround   # chỉ Free Round
-npm run report           # mở HTML report
+npm ci
+npx playwright install chromium
+npm run typecheck
+npm test                   # @mock: server giả lập
+npm run test:live          # @live: server QA thật, tuần tự
+npm run test:freegame      # chỉ Free Games (mock)
+npm run evidence           # gom video case FAIL vào ../evidence/<ngày>/
+npm run report
 ```
 
-Biến môi trường (xem `.env.example`): `GAME_URL`, `LIVE_PAYOUT_SPINS`, `FREEROUND_LAUNCH_URL`. Playwright **không** tự đọc file `.env`. Hãy set biến trong shell, ví dụ PowerShell: `$env:LIVE_PAYOUT_SPINS = '10'; npm run test:live`.
+Playwright **không** tự đọc `.env`. Set biến trong shell, ví dụ PowerShell:
+`$env:LIVE_PAYOUT_SPINS = '20'; npm run test:live`. Danh sách biến: `.env.example`.
 
-## Vì sao có 2 chế độ
+## Hai chế độ
 
-| Chế độ | Cách làm | Dùng cho |
+| Chế độ | Chứng minh được | Không chứng minh được |
 |---|---|---|
-| `@mock` | `page.routeWebSocket` thay server slot (1001/4110/4111/6) bằng `MockSlotServer`: tặng Free Round, ép kết quả quay, đặt balance | Free Round (QA chưa có công cụ tặng), auto spin, bet UI, popup — kết quả cố định, không phụ thuộc may rủi |
-| `@live` | Chơi thật trên `wss://wsslot-qa.hoyou.xyz/s`, ghi lại frame WebSocket | Kiểm tra server: trả thưởng theo paytable, balance, mức cược hợp lệ, request giả mạo (`TamperingProxy`), History |
+| `@mock` | Hành vi client: bet, auto, menu, popup, luồng Free Games | Server trả thưởng đúng, server thật trả Free Games đúng định dạng |
+| `@live` | Server: ways/scatter/wild, balance, mức cược, bảo mật, History | Các trường hợp hiếm không xuất hiện trong lần chạy |
 
-## Kiến trúc
+Test trả thưởng `@live` ghi annotation cho từng TC. TC có **`NOT OBSERVED`** nghĩa là chưa được kiểm chứng dù test xanh.
+
+## Lưu ý khi chạy
+
+- Chạy tuần tự; cả bộ mock mất vài giờ, lượt live với `LIVE_FG_HUNT_SPINS=300` thêm khoảng 2 giờ.
+- Ảnh baseline không có trong git: lần đầu trên máy mới chạy `npm run update-snapshots` rồi mở từng ảnh để xác nhận.
+- Nhận biết hết ván dựa vào độ sáng nút Menu (`waitUntilIdle`).
+
+## Giả định cần QC / Dev xác nhận
+
+- **Định dạng Free Games** (`fgRemainAccumReward`, `freeGame`, `featureGame`) đã đối chiếu với 1 đợt thật: khớp. Resume trong `4110` vẫn suy ra từ bundle.
+- **Kích hoạt lại (FG_TC_018/025):** theo code client, màn chọn rồng mở **sau ván cuối** của bộ đang chơi, không phải ngay lúc ra Scatter.
+- Server báo tiền Scatter ở đâu chưa rõ; oracle chỉ so `totalWin` = ways + scatter.
+- Hệ số Wild ở base game lấy theo server, chỉ kiểm tra bằng 1 khi không có Wild.
+
+## Test đang FAIL do lỗi game (không đánh dấu `test.fail`, để QC xác nhận và có video)
+
+`BET_TC_002/003/010` và `BET_TC_006` (totalBet số thực) · `DEV_TC_006` (403) · `MENU_TC_005` (D3) · `MENU_TC_010` · `PT_TC_008` · `RULES_TC_005/006` · `HIST_TC_002/003` (D1) · `SEC_TC_005` (D2).
+
+## Chưa tự động hóa
+
+| TC | Lý do |
+|---|---|
+| LOAD_008, BET_009, AUTO_012, RULES_004 | Đánh dấu `No` / Out of scope trong TC (L10N_TC_003 chỉ kiểm tra phía client bằng mock) |
+| SPIN_002, 008, 009 · PAY_009, 010 | Chỉ hiển thị trên canvas, cần QC xem bằng mắt |
+| RULES_007 | So icon bằng mắt (Note: FAIL) |
+| AUTO_013, SCAT_006 | `@Clarify`, chờ PO |
+| FG_015, 016 (hiển thị) | Bộ đếm / tiền tích lũy vẽ trên canvas; phía server kiểm tra trong test `@live` săn Feature |
+| FG_019, SCAT_002/003, WILD_005–007 | Chỉ được kiểm khi test `@live` săn Feature gặp đúng trường hợp |
+| SEC_004 | Cần Feature thật đang ở màn chọn |
+| HIST_005–007 | History đang trống (D1) |
+| DEV_005 | Chuyển tab không mô phỏng được ổn định |
+
+## Cấu trúc
 
 ```
 src/
-  config/env.config.ts        URL, pattern WebSocket, số ván live
-  data/game.data.ts           Bet levels, paytable, công thức trả thưởng (oracle)
-  mocks/mock-slot-server.ts   Server giả lập WebSocket
-  mocks/tampering-proxy.ts    Proxy sửa request gửi tới server thật (security)
-  helpers/ws-recorder.ts      Ghi frame WebSocket thật
-  helpers/event-bus.ts        Nghe window._globalEventBus (thanh Free Round, icon bonusing)
-  helpers/assertions.ts       expectUnchangedFor (assert "không xảy ra" trong một khoảng)
-  pages/base.page.ts          Thao tác canvas theo tọa độ tương đối, đo độ sáng pixel
-  pages/game.page.ts          GamePage: START, Spin, ±Bet, Turbo, Auto, Menu, Confirm popup
-  pages/info-popups.page.ts   Rules / Paytable / Bet History (DOM thật, locator CSS)
-  fixtures/base.fixture.ts    Fixtures: game, eventBus, wsRecorder, rules, paytable, history
-test-data/free-round.scenarios.json
-tests/<module>/*.spec.ts      __screenshots__/ chứa ảnh baseline đã review
+  config/env.config.ts       URL, biến môi trường
+  data/game.data.ts          Paytable, mức cược, 7 rồng, oracle ways
+  mocks/mock-slot-server.ts  Server giả lập (1001/4110/4111/999/6)
+  mocks/tampering-proxy.ts   Sửa / chèn request tới server QA (security)
+  helpers/                   Ghi WS, event bus, mở phiên mock
+  pages/                     Canvas theo tọa độ tương đối; popup HTML
+tests/<module>/*.spec.ts
+explore-driver.mjs, drv.mjs  Công cụ khám phá (không phải test)
 ```
-
-## Lưu ý kỹ thuật
-
-- **Canvas PixiJS:** nút trong game không có DOM → `GamePage` click theo tọa độ tương đối với canvas (tỉ lệ 810:1440 giống nhau trên mobile/desktop). Nếu layout game đổi, chỉ cần sửa bảng `POS` trong `game.page.ts`.
-- **Assert không cần OCR:** kết quả kiểm tra qua (1) frame WebSocket, (2) sự kiện `freeRoundBarUpdate` / `freeRoundBarVisibility` / `bonusingIconInteraction`, (3) `globalThis.isTurbo`, (4) DOM của Rules/Paytable/History, (5) ảnh baseline cho popup trên canvas.
-- **Không dùng `waitForTimeout`:** chờ bằng `expect.poll` / `toPass`. Assert phủ định ("không có spin thêm") dùng `expectUnchangedFor` với cửa sổ quan sát có giới hạn.
-- **Defect đã biết** được đánh dấu `test.fail(...)` kèm mã phát hiện (F1, F2, F4, F7, FRF1, FRF2): suite vẫn xanh, và sẽ **báo đỏ khi lỗi được sửa** để nhắc bỏ đánh dấu.
-- **Ảnh baseline** (`tests/__screenshots__`) **chưa có**. Lần chạy đầu tiên sau khi duyệt TC: chạy `npm run update-snapshots`, mở từng ảnh để xác nhận nội dung đúng (ví dụ "You have 3 Free Rounds"), rồi mới dùng `npm test`. Baseline phụ thuộc OS/Chromium.
-- **Chạy tuần tự (`workers: 1`):** game render WebGL bằng phần mềm khi headless; chạy 3 trình duyệt song song làm game chậm và vượt timeout.
-- **Tài khoản live:** link QA tự đăng nhập tài khoản guest có thể dùng chung, nên nhóm `@live` cần chạy tuần tự để kiểm tra liên tục balance.

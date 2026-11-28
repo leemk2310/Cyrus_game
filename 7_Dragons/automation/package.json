@@ -1,13 +1,15 @@
 {
-  "name": "golden-fa-automation",
+  "name": "seven-dragons-automation",
   "version": "1.0.0",
   "private": true,
-  "description": "Playwright automation for Golden Fa (sGoldenFa) slot game",
+  "description": "Playwright automation for 7 Dragons (s7Dragons) slot game",
   "scripts": {
     "test": "playwright test --grep-invert @live",
     "test:live": "playwright test --grep @live --workers=1",
     "test:all": "npm run test && npm run test:live",
-    "test:freeround": "playwright test tests/freeround",
+    "test:freegame": "playwright test tests/freegame --grep-invert @live",
+    "evidence": "node scripts/collect-evidence.mjs",
+    "progress": "node scripts/progress.mjs",
     "test:headed": "playwright test --grep-invert @live --headed --workers=1",
     "update-snapshots": "playwright test --grep-invert @live --update-snapshots",
     "typecheck": "tsc --noEmit -p .",

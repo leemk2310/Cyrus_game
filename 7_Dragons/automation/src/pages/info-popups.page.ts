@@ -1,19 +1,28 @@
 import type { Locator, Page } from '@playwright/test';
 
-/** Rules ("GAME RULES") popup — HTML overlay injected into #game-overlay. */
+/** Rules ("GAME RULES") popup: HTML overlay injected into #game-overlay. */
 export class RulesPopup {
   readonly root: Locator;
   readonly title: Locator;
   readonly closeButton: Locator;
+  readonly exitLine: Locator;
+  readonly autoSpinSection: Locator;
 
   constructor(page: Page) {
     this.root = page.locator('#rules');
     this.title = this.root.locator('.header-title');
     this.closeButton = this.root.locator('.close-button');
+    this.exitLine = this.root.locator('#rules-game-exit');
+    this.autoSpinSection = this.root.locator('section.auto-spin');
   }
 
-  section(title: string): Locator {
+  sectionTitle(title: string): Locator {
     return this.root.locator('.content-title', { hasText: title });
+  }
+
+  /** The section element that holds the given title. */
+  sectionWith(title: string): Locator {
+    return this.root.locator('section').filter({ hasText: title });
   }
 
   async close(): Promise<void> {
@@ -21,22 +30,23 @@ export class RulesPopup {
   }
 }
 
-/** Paytable popup — values are rendered as money for the current total bet. */
+export type PaytableSymbol =
+  | 'scatter' | 'wild' | 'phoenix' | 'lion' | 'fish' | 'turtle' | 'angpow' | 'A' | 'K' | 'Q' | 'J' | '10' | '9';
+
+/** Paytable popup: values are rendered as money for the current total bet. */
 export class PaytablePopup {
   readonly root: Locator;
   readonly title: Locator;
   readonly closeButton: Locator;
-  readonly notes: Locator;
 
   constructor(page: Page) {
     this.root = page.locator('#paytable');
     this.title = this.root.locator('.header-title');
     this.closeButton = this.root.locator('.close-button');
-    this.notes = this.root.locator('ul.content-text li');
   }
 
-  payout(symbol: 'red' | 'blue' | 'green' | 'any'): Locator {
-    return this.root.locator(`.symbol-container[data-symbol-name="${symbol}"]`);
+  symbol(name: PaytableSymbol): Locator {
+    return this.root.locator(`.symbol-container[data-symbol-name="${name}"]`);
   }
 
   async close(): Promise<void> {
